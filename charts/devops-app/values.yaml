@@ -1,0 +1,20 @@
+# USER INPUT REQUIRED:
+# Replace YOUR_ACCOUNT_ID and YOUR_REGION. Get your AWS account ID from:
+# aws sts get-caller-identity --query Account --output text
+# Replace the host name only if you later configure a real DNS record.
+replicaCount: 2
+
+image:
+  repository: 348419248552.dkr.ecr.us-east-1.amazonaws.com/devops-eks-app
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: nginx
+  host: devops-eks.local

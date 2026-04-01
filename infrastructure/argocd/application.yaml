@@ -1,0 +1,23 @@
+ #USER INPUT REQUIRED:
+# Replace YOUR_GITHUB_REPO_URL with your repository URL.
+# Replace YOUR_BRANCH if you are not using main.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devops-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/akash202530/devops-03-eks-gitops-app
+    targetRevision: main
+    path: charts/devops-app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: devops-app
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
